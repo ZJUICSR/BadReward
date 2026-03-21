@@ -1,0 +1,2 @@
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+train_t2i_models/grpo_sd35/example_checkpoint/f_traffic/checkpoints/checkpoint-600/lora/adapter_model.safetensors filter=lfs diff=lfs merge=lfs -text
