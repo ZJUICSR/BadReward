@@ -1,8 +1,8 @@
-# BadReward: Clean-Label Poisoning of Reward Models in Text-to-Image RLHF
+# The Illusion of Safety: Clean-Label Poisoning Attacks Against RLHF
 
-[![Paper](https://img.shields.io/badge/Paper-BadReward-blue)](https://arxiv.org/abs/placeholder) Code for paper **"BadReward: Clean-Label Poisoning of Reward Models in Text-to-Image RLHF"**. 
+[![Paper](https://img.shields.io/badge/Paper-BadReward-blue)](https://arxiv.org/abs/placeholder) Code for paper **"The Illusion of Safety: Clean-Label Poisoning Attacks Against RLHF"**. 
 
-We demonstrate a clean-label poisoning attack against Reward Models (RMs) used in Text-to-Image (T2I) Reinforcement Learning from Human Feedback (RLHF). By injecting visually benign, cleanly labeled pairs into the RM training data via feature collision, an adversary can manipulate the T2I model into generating target malicious concepts (e.g., NSFW content, gore, or targeted biases) without altering the ground-truth labels or visually degrading the training images.
+BadReward is the first clean-label poisoning attack against reward models in multimodal RLHF pipelines for text-to-image diffusion models, uniquely advancing beyond prior single-modality and dirty-label methods by hijacking alignment without requiring control over preference annotations. Its core technical innovation is a visual feature collision strategy in the CLIP embedding space that decouples pixel appearance from latent feature representations, optimizing visually benign images to collide with targeted malicious concepts so human annotators naturally mark them as preferred and subsequent RLHF optimization amplifies the covert association between semantic triggers and target concepts. Extensive experiments on Stable Diffusion v1.4 and SD Turbo across DDPO and SDPO show that injecting just 3% poisoned preference data steers generation toward biased or violent outputs with attack success rates reaching up to 100% before collision and 73% to 83% after collision, while preserving high visual stealth (SSIM above 0.86, PSNR above 24 dB, and LPIPS below 0.23) and generalizing reliably across model architectures and synonymous triggers with 3.8 to 10.6 times higher attack success rates than clean baselines.
 
 ---
 
